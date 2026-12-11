@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>予晞 YuShie | 個人空間</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Noto Sans TC', 'sans-serif'] },
+                    colors: { transBlue: '#5BCEFA', transPink: '#F5A9B8', transWhite: '#FFFFFF' },
+                    animation: { 'blob': 'blob 12s infinite alternate' },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -40px) scale(1.08)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #07090f; color: #f1f5f9; overflow-x: hidden; font-family: 'Inter', 'Noto Sans TC', sans-serif; }
+        .glass-card { background: rgba(17, 24, 39, 0.48); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.09); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36); transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease; }
+        .glass-card:hover { border-color: rgba(255, 255, 255, 0.18); box-shadow: 0 12px 40px 0 rgba(91, 206, 250, 0.08), 0 8px 32px 0 rgba(245, 169, 184, 0.06); }
+        .trans-gradient-bg { background: linear-gradient(135deg, rgba(91, 206, 250, 0.22), rgba(245, 169, 184, 0.22), rgba(255, 255, 255, 0.14)); }
+        .trans-text-gradient { background: linear-gradient(90deg, #5BCEFA 0%, #FFFFFF 50%, #F5A9B8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .eq-bar { transition: height 0.08s ease; }
+        .playing.fallback-anim .eq-bar { animation: eqPulse 0.75s ease-in-out infinite alternate; }
+        @keyframes eqPulse { 0% { height: 22%; } 100% { height: 95%; } }
+        input[type="range"].custom-slider { -webkit-appearance: none; appearance: none; background: rgba(255, 255, 255, 0.12); border-radius: 9999px; cursor: pointer; }
+        input[type="range"].custom-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 8px rgba(91, 206, 250, 0.8); cursor: pointer; transition: transform 0.15s ease; }
+        input[type="range"].custom-slider::-webkit-slider-thumb:hover { transform: scale(1.25); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #07090f; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
+        #cursor-glow { pointer-events: none; position: fixed; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(91, 206, 250, 0.07) 0%, rgba(245, 169, 184, 0.04) 35%, rgba(0, 0, 0, 0) 70%); transform: translate(-50%, -50%); z-index: 0; }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-pink-400/30 selection:text-white antialiased">
+
+    <div id="cursor-glow" class="hidden md:block"></div>
+
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-5%] w-[45vw] h-[45vw] max-w-[550px] max-h-[550px] rounded-full bg-sky-500/10 blur-[110px] animate-blob"></div>
+        <div class="absolute top-[30%] right-[-10%] w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] rounded-full bg-pink-400/10 blur-[120px] animate-blob" style="animation-delay: 3s;"></div>
+        <div class="absolute bottom-[-15%] left-[20%] w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] rounded-full bg-indigo-500/10 blur-[130px] animate-blob" style="animation-delay: 6s;"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:48px_48px]"></div>
+    </div>
+
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-6" id="app">
+
+        <header class="flex items-center justify-between gap-3 px-1">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-r from-sky-300 to-pink-300"></span>
+                </span>
+                <span class="text-xs sm:text-sm font-medium tracking-wider text-slate-400 uppercase truncate" data-bind="siteTitle">YuShie's Digital Sanctuary</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs text-slate-300 bg-white/[0.05] px-3 py-1.5 rounded-full border border-white/10 shrink-0 whitespace-nowrap">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-300"></i>
+                <span data-bind="location">新竹 Hsinchu</span>
+            </div>
+        </header>
+
+        <section class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-44 h-44 bg-gradient-to-bl from-sky-400/10 via-pink-400/10 to-transparent rounded-bl-full pointer-events-none"></div>
+            <div class="flex flex-col sm:flex-row items-center sm:items-center gap-6 text-center sm:text-left">
+                <div class="relative group shrink-0">
+                    <div class="w-32 h-32 aspect-square rounded-full p-[3px] bg-gradient-to-tr from-[#5BCEFA] via-white to-[#F5A9B8] shadow-[0_0_24px_rgba(91,206,250,0.25)] transition-transform duration-500 group-hover:scale-105">
+                        <div class="w-full h-full bg-[#0d121f] rounded-full overflow-hidden flex items-center justify-center relative">
+                            <img id="profile-avatar" src="頭像.png" alt="予晞 Yuxi" class="w-full h-full object-cover"
+                                onerror="this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden');">
+                            <div id="avatar-fallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-[#131b2e] to-slate-900 select-none">
+                                <span class="text-4xl font-bold trans-text-gradient tracking-wider" data-bind="avatarChar">晞</span>
+                                <span class="text-[10px] text-slate-400 tracking-widest uppercase mt-0.5" data-bind="avatarEn">Yuxi</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:-right-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#131a2b] border border-white/15 shadow-md flex items-center gap-1.5 whitespace-nowrap">
+                        <span class="w-2 h-2 rounded-full bg-gradient-to-r from-[#5BCEFA] via-white to-[#F5A9B8]"></span>
+                        <span class="text-slate-200" data-bind="pronoun">She / Her</span>
+                    </div>
+                </div>
+                <div class="flex-1 min-w-0 space-y-3">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                        <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-bind="name">予晞</h1>
+                        <span class="text-lg sm:text-xl font-light text-slate-400" data-bind="nameEn">Yuxi</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium trans-gradient-bg border border-white/15 text-white whitespace-nowrap" data-bind="genderLabel">跨性別女性 · 女</span>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl" data-bind="bio">你好，我是予晞，目前在新竹讀書的 16 歲牡羊座女孩。個性非常 I，喜歡在指尖轉動魔術方塊的秩序、沉浸電腦世界，也享受迎著風騎車與跑步的獨處節奏。</p>
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1" id="statusTags"></div>
+                </div>
+            </div>
+            <div class="mt-7 pt-6 border-t border-white/[0.08] grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3" id="statsGrid"></div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <div id="introvert-card" onclick="cycleIntrovertState()" class="glass-card rounded-3xl p-6 flex flex-col justify-between cursor-pointer select-none group">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-base font-semibold text-white flex items-center gap-2 whitespace-nowrap">
+                            <i data-lucide="battery-charging" class="w-4 h-4 text-pink-300 shrink-0"></i>
+                            <span>性格屬性 · 非常 I</span>
+                        </h2>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 group-hover:bg-pink-400/20 group-hover:text-pink-200 transition-colors whitespace-nowrap" data-bind="introvertHint">點擊切換狀態</span>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-baseline">
+                            <span class="text-xs text-slate-400">內向指數 (Introvert)</span>
+                            <span id="introvert-percent" class="text-2xl font-bold trans-text-gradient">99%</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-900/80 rounded-full p-0.5 border border-white/10 overflow-hidden">
+                            <div id="introvert-bar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-300 to-pink-400 transition-all duration-500" style="width: 99%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="introvert-status-box" class="mt-5 p-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex items-center gap-3 transition-all duration-300">
+                    <span id="introvert-emoji" class="text-2xl shrink-0">🔋</span>
+                    <div class="flex-1 min-w-0">
+                        <div id="introvert-title" class="text-xs sm:text-sm font-semibold text-sky-200 truncate">獨處充電模式中 (99%)</div>
+                        <div id="introvert-desc" class="text-xs text-slate-400 line-clamp-2 mt-0.5">安靜待在房間裡最自在，歡迎線上文字交流～</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                <audio id="bg-music" src="music.mp3" preload="auto"></audio>
+
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <button id="music-toggle-btn" onclick="toggleMusic()" aria-label="播放或暫停 Star Sky" class="w-12 h-12 rounded-2xl trans-gradient-bg border border-white/20 hover:border-white/40 flex items-center justify-center text-white shadow-lg transition-all duration-300 hover:scale-105 active:scale-95 shrink-0">
+                        <i data-lucide="play" id="play-icon" class="w-5 h-5 fill-white ml-0.5"></i>
+                    </button>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-400/15 text-sky-300 font-medium whitespace-nowrap">Favorite Song</span>
+                            <span class="text-[10px] font-mono text-slate-400 truncate" data-bind="songFile">music.mp3</span>
+                        </div>
+                        <h2 class="text-lg font-bold text-white tracking-tight truncate mt-0.5" data-bind="songName">Star Sky</h2>
+                        <p id="play-status-text" class="text-xs text-slate-400 truncate">Two Steps From Hell · 點擊播放</p>
+                    </div>
+                    <div id="visualizer" class="flex items-end gap-1 h-9 shrink-0">
+                        <span class="eq-bar w-1 bg-sky-400 rounded-full h-3" style="animation-delay: 0.05s"></span>
+                        <span class="eq-bar w-1 bg-sky-300 rounded-full h-5" style="animation-delay: 0.25s"></span>
+                        <span class="eq-bar w-1 bg-indigo-300 rounded-full h-4" style="animation-delay: 0.15s"></span>
+                        <span class="eq-bar w-1 bg-pink-300 rounded-full h-7" style="animation-delay: 0.40s"></span>
+                        <span class="eq-bar w-1 bg-pink-400 rounded-full h-5" style="animation-delay: 0.10s"></span>
+                        <span class="eq-bar w-1 bg-white rounded-full h-8" style="animation-delay: 0.30s"></span>
+                        <span class="eq-bar w-1 bg-sky-300 rounded-full h-4" style="animation-delay: 0.20s"></span>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-white/[0.08] space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span id="current-time" class="text-[11px] font-mono text-slate-400 w-9 text-right shrink-0">00:00</span>
+                        <!-- 進度條：加上 touch-action: none 避免行動裝置衝突 -->
+                        <input id="seek-slider" type="range" min="0" max="100" value="0" step="0.1" aria-label="播放進度條" class="custom-slider flex-1 h-1.5 min-w-0" style="touch-action: none;">
+                        <span id="total-duration" class="text-[11px] font-mono text-slate-400 w-9 shrink-0">00:00</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-[11px] text-slate-400 italic truncate" data-bind="songQuote">“Here we are, riding the sky ✨”</span>
+                        <div class="flex items-center gap-2 bg-white/[0.04] px-2.5 py-1 rounded-xl border border-white/[0.08] shrink-0">
+                            <button id="mute-btn" onclick="toggleMute()" aria-label="靜音或取消靜音" class="text-slate-300 hover:text-white transition-colors">
+                                <i data-lucide="volume-2" id="volume-icon" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <input id="volume-slider" type="range" min="0" max="1" step="0.02" value="0.8" aria-label="音量調整" class="custom-slider w-14 h-1.5" style="touch-action: none;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-4">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
+                    <i data-lucide="compass" class="w-4 h-4 text-sky-300"></i>
+                    <span>興趣與日常 Interests</span>
+                </h2>
+                <span class="text-xs text-slate-400" data-bind="interestsSub">靜態專注 × 動態追風</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch" id="interestsGrid"></div>
+        </section>
+
+        <footer class="glass-card rounded-3xl p-6 sm:p-8 text-center space-y-5">
+            <div class="space-y-1.5">
+                <h2 class="text-lg sm:text-xl font-bold text-white" data-bind="footerGreeting">很高興認識你 ✨</h2>
+                <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto leading-relaxed" data-bind="footerDesc">雖然我是個非常 I 的人，但如果你也喜歡魔術方塊、電腦、騎車跑步，或同樣喜歡《Star Sky》，歡迎友善地和我打聲招呼！</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="copyProfileCard()" class="px-5 py-3 rounded-2xl trans-gradient-bg border border-white/20 hover:border-white/40 text-white text-sm font-medium flex items-center gap-2 transition-all hover:scale-105 active:scale-95 shadow-md whitespace-nowrap">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>複製予晞的個人名片</span>
+                </button>
+                <button onclick="copyGreeting()" class="px-5 py-3 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 text-sm font-medium flex items-center gap-2 transition-all hover:scale-105 active:scale-95 whitespace-nowrap">
+                    <i data-lucide="message-circle-heart" class="w-4 h-4 text-pink-300"></i>
+                    <span>複製友善打招呼語</span>
+                </button>
+            </div>
+            <div class="pt-4 border-t border-white/[0.06] text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <span data-bind="copyright">© 2026 予晞 Yuxi · Crafted with Quiet Elegance</span>
+                <span class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-[#5BCEFA]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#F5A9B8]"></span>
+                    <span class="w-2 h-2 rounded-full bg-white"></span>
+                    <span class="ml-1" data-bind="footerSlogan">Be True, Be Gentle</span>
+                </span>
+            </div>
+        </footer>
+    </main>
+
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4 w-max max-w-[90vw]">
+        <div class="glass-card border border-sky-300/30 px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm text-white">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span id="toast-message" class="truncate">已複製到剪貼簿！</span>
+        </div>
+    </div>
+
+    <script>
+        const CONFIG = {
+            siteTitle: "YuShie's Digital Sanctuary",
+            location: "新竹 Hsinchu",
+            name: "予晞", nameEn: "Yuxi", avatarChar: "晞", avatarEn: "Yuxi",
+            pronoun: "She / Her", genderLabel: "跨性別女性 · 女",
+            bio: "你好，我是予晞，目前在新竹讀書的 16 歲牡羊座女孩。個性非常 I，喜歡在指尖轉動魔術方塊的秩序、沉浸電腦世界，也享受迎著風騎車與跑步的獨處節奏。",
+            statusTags: [
+                { icon: "graduation-cap", color: "text-sky-300", text: "學生 Student" },
+                { icon: "heart", color: "text-pink-300", text: "感情狀態：單" },
+                { icon: "sparkles", color: "text-indigo-300", text: "個性：非常 I" }
+            ],
+            stats: [
+                { label: "身高", value: "171 cm" }, { label: "體重", value: "59 kg" },
+                { label: "年齡", value: "16 歲" }, { label: "生日", value: "04.11" },
+                { label: "血型", value: "A 型" }, { label: "星座", value: "牡羊座" }
+            ],
+            introvertStates: [
+                { emoji: '🔋', percent: '99%', title: '獨處充電模式中 (99%)', desc: '安靜待在房間裡最自在，歡迎線上文字交流～', width: '99%' },
+                { emoji: '💬', percent: '95%', title: '適合文字訊息聊天', desc: '面對面容易害羞詞窮，但打字可以慢慢思考回覆！', width: '95%' },
+                { emoji: '🎧', percent: '98%', title: '耳機結界已開啟', desc: '戴上耳機聽著 Star Sky，就能擁有整片平靜宇宙。', width: '98%' },
+                { emoji: '🌱', percent: '92%', title: '慢熟但真誠的牡羊', desc: '雖然非常 I，但熟了之後會很樂意分享生活日常 ✨', width: '92%' }
+            ],
+            songFile: "music.mp3",
+            songName: "Star Sky",
+            songArtist: "Two Steps From Hell",
+            songQuote: "“Here we are, riding the sky ✨”",
+            interests: [
+                { id: "cube", badgeIcon: "box", badgeText: "Speedcubing", badgeColor: "text-sky-300 bg-sky-400/10", title: "轉魔術方塊", desc: "享受指尖轉動與公式還原的純粹專注。當混亂的色塊在幾十秒內重新歸位，內心也會跟著平靜下來。", footerDot: "bg-emerald-300", footerText: "狀態：<strong id='cube-status-text' class='text-emerald-300 font-medium'>已完美復原</strong>", actionText: "打亂 / 復原", action: "interactCube()", customRender: "cube" },
+                { id: "pc", badgeIcon: "cpu", badgeText: "PC & Digital", badgeColor: "text-indigo-300 bg-indigo-400/10", title: "玩電腦", desc: "電腦桌前是 I 人最安心的秘密基地。無論是探索新奇軟體工具、折騰系統設定，或沉浸在遊戲世界裡，都能獲得滿滿能量。", footerDot: "bg-indigo-400", footerText: "深夜螢幕微光與鍵盤節奏", icon: "monitor", iconColor: "text-indigo-300", iconBg: "bg-indigo-500/10 border-indigo-400/20" },
+                { id: "bike", badgeIcon: "wind", badgeText: "Cycling", badgeColor: "text-pink-300 bg-pink-400/10", title: "騎車", desc: "在風城新竹迎著微風前行，不需要與人交談，只需感受車輪轉動與沿途風景，把所有煩惱都留在身後的風裡。", footerDot: "bg-pink-400", footerText: "自由追風的獨處時光", icon: "bike", iconColor: "text-pink-300", iconBg: "bg-pink-500/10 border-pink-400/20" },
+                { id: "run", badgeIcon: "activity", badgeText: "Running", badgeColor: "text-emerald-300 bg-emerald-400/10", title: "跑步", desc: "調整呼吸、邁開步伐，在穩定的節奏中與自己對話。每一次流汗與突破，都讓我更喜歡現在這個努力生活的自己。", footerDot: "bg-emerald-400", footerText: "穩定的步伐與耐力鍛鍊", icon: "footprints", iconColor: "text-emerald-300", iconBg: "bg-emerald-500/10 border-emerald-400/20" }
+            ],
+            footerGreeting: "很高興認識你 ✨",
+            footerDesc: "雖然我是個非常 I 的人，但如果你也喜歡魔術方塊、電腦、騎車跑步，或同樣喜歡《Star Sky》，歡迎友善地和我打聲招呼！",
+            copyright: "© 2026 予晞 Yuxi · Crafted with Quiet Elegance",
+            footerSlogan: "Be True, Be Gentle"
+        };
+
+        function renderStaticBindings() {
+            document.querySelectorAll('[data-bind]').forEach(el => {
+                const key = el.getAttribute('data-bind');
+                if (CONFIG[key] !== undefined) el.textContent = CONFIG[key];
+            });
+
+            document.getElementById('statusTags').innerHTML = CONFIG.statusTags.map(tag => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs text-slate-300 whitespace-nowrap">
+                    <i data-lucide="${tag.icon}" class="w-3.5 h-3.5 ${tag.color}"></i><span>${tag.text}</span>
+                </span>`).join('');
+
+            document.getElementById('statsGrid').innerHTML = CONFIG.stats.map(stat => `
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center hover:bg-white/[0.06] transition-colors">
+                    <div class="text-[11px] text-slate-400 whitespace-nowrap">${stat.label}</div>
+                    <div class="text-sm sm:text-base font-semibold text-white mt-0.5 whitespace-nowrap">${stat.value}</div>
+                </div>`).join('');
+
+            document.getElementById('interestsGrid').innerHTML = CONFIG.interests.map(item => {
+                if (item.customRender === 'cube') {
+                    return `<div class="glass-card rounded-3xl p-6 flex flex-col justify-between group hover:-translate-y-1">
+                        <div><div class="flex items-start justify-between gap-4">
+                            <div class="space-y-1.5 min-w-0">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-medium ${item.badgeColor} px-2.5 py-1 rounded-lg whitespace-nowrap"><i data-lucide="${item.badgeIcon}" class="w-3.5 h-3.5"></i> ${item.badgeText}</span>
+                                <h3 class="text-lg font-bold text-white pt-1">${item.title}</h3>
+                            </div>
+                            <div class="flex flex-col items-center gap-1 shrink-0">
+                                <div id="mini-cube" onclick="interactCube()" title="點擊打亂或復原魔術方塊" class="w-14 h-14 grid grid-cols-3 gap-1 p-1.5 rounded-xl bg-slate-950/90 border border-white/15 cursor-pointer hover:scale-105 active:scale-95 transition-transform shadow-inner"></div>
+                                <span id="cube-hint" class="text-[10px] text-slate-400 whitespace-nowrap">點擊互動</span>
+                            </div>
+                        </div><p class="text-sm text-slate-300 mt-3 leading-relaxed">${item.desc}</p></div>
+                        <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-400">
+                            <span>${item.footerText}</span>
+                            <button onclick="${item.action}" class="text-sky-300 hover:text-sky-200 underline underline-offset-4 whitespace-nowrap">${item.actionText}</button>
+                        </div></div>`;
+                }
+                return `<div class="glass-card rounded-3xl p-6 flex flex-col justify-between group hover:-translate-y-1">
+                    <div><div class="flex items-start justify-between gap-4">
+                        <div class="space-y-1.5 min-w-0">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-medium ${item.badgeColor} px-2.5 py-1 rounded-lg whitespace-nowrap"><i data-lucide="${item.badgeIcon}" class="w-3.5 h-3.5"></i> ${item.badgeText}</span>
+                            <h3 class="text-lg font-bold text-white pt-1">${item.title}</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl ${item.iconBg} flex items-center justify-center ${item.iconColor} shrink-0 group-hover:scale-105 transition-transform">
+                            <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                        </div>
+                    </div><p class="text-sm text-slate-300 mt-3 leading-relaxed">${item.desc}</p></div>
+                    <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center gap-2 text-xs text-slate-400">
+                        <span class="w-2 h-2 rounded-full ${item.footerDot} shrink-0"></span><span>${item.footerText}</span>
+                    </div></div>`;
+            }).join('');
+
+            lucide.createIcons();
+            if (typeof renderCube === 'function') renderCube(false);
+        }
+
+        const cursorGlow = document.getElementById('cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            if (cursorGlow) { cursorGlow.style.left = e.clientX + 'px'; cursorGlow.style.top = e.clientY + 'px'; }
+        });
+
+        let currentIntrovertIdx = 0;
+        function cycleIntrovertState() {
+            const states = CONFIG.introvertStates;
+            currentIntrovertIdx = (currentIntrovertIdx + 1) % states.length;
+            const state = states[currentIntrovertIdx];
+            const box = document.getElementById('introvert-status-box');
+            box.style.opacity = '0.4'; box.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                document.getElementById('introvert-emoji').textContent = state.emoji;
+                document.getElementById('introvert-percent').textContent = state.percent;
+                document.getElementById('introvert-title').textContent = state.title;
+                document.getElementById('introvert-desc').textContent = state.desc;
+                document.getElementById('introvert-bar').style.width = state.width;
+                box.style.opacity = '1'; box.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        const cubeColors = ['bg-sky-400','bg-pink-400','bg-white','bg-amber-300','bg-emerald-400','bg-indigo-400'];
+        let isCubeScrambled = false;
+        function renderCube(scrambled = false) {
+            const cubeEl = document.getElementById('mini-cube');
+            if (!cubeEl) return;
+            cubeEl.innerHTML = '';
+            const solvedPattern = ['bg-sky-400','bg-sky-400','bg-sky-400','bg-white','bg-white','bg-white','bg-pink-400','bg-pink-400','bg-pink-400'];
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                const colorClass = scrambled ? cubeColors[Math.floor(Math.random() * cubeColors.length)] : solvedPattern[i];
+                cell.className = `w-full h-full aspect-square rounded-[3px] ${colorClass} transition-all duration-300`;
+                cubeEl.appendChild(cell);
+            }
+        }
+        function interactCube() {
+            isCubeScrambled = !isCubeScrambled;
+            renderCube(isCubeScrambled);
+            const statusText = document.getElementById('cube-status-text');
+            const hintText = document.getElementById('cube-hint');
+            if (isCubeScrambled) {
+                if (statusText) { statusText.textContent = '已打亂！等待還原 🧩'; statusText.className = 'text-amber-300 font-medium'; }
+                if (hintText) hintText.textContent = '再點復原';
+            } else {
+                if (statusText) { statusText.textContent = '已完美復原 ✨'; statusText.className = 'text-emerald-300 font-medium'; }
+                if (hintText) hintText.textContent = '點擊互動';
+            }
+        }
+
+        // ============================================================
+        // 音樂播放器（進度條拖動修正版）
+        // ============================================================
+        const audioEl = document.getElementById('bg-music');
+        const visualizer = document.getElementById('visualizer');
+        const eqBars = document.querySelectorAll('#visualizer .eq-bar');
+        const seekSlider = document.getElementById('seek-slider');
+        const volumeSlider = document.getElementById('volume-slider');
+        const currentTimeEl = document.getElementById('current-time');
+        const totalDurationEl = document.getElementById('total-duration');
+        const statusText = document.getElementById('play-status-text');
+
+        let audioCtx = null;
+        let analyser = null;
+        let dataArray = null;
+        let animationFrameId = null;
+        let useFallbackVisualizer = false;
+        let analyserReady = false;
+
+        // 進度條拖動狀態（用 pointer 事件統一處理滑鼠與觸控）
+        let isDraggingSeek = false;
+        let wasPlayingBeforeSeek = false;
+
+        audioEl.volume = 0.8;
+
+        function formatTime(s) {
+            if (!isFinite(s) || isNaN(s)) return '00:00';
+            const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+            return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+        }
+
+        function syncSliderMax() {
+            if (audioEl.duration && isFinite(audioEl.duration)) {
+                seekSlider.max = audioEl.duration;
+                totalDurationEl.textContent = formatTime(audioEl.duration);
+            }
+        }
+
+        audioEl.addEventListener('loadedmetadata', syncSliderMax);
+        audioEl.addEventListener('durationchange', syncSliderMax);
+        audioEl.addEventListener('canplay', syncSliderMax);
+
+        audioEl.addEventListener('timeupdate', () => {
+            // 拖動中不更新，避免跟使用者操作打架
+            if (isDraggingSeek) return;
+            seekSlider.value = audioEl.currentTime;
+            currentTimeEl.textContent = formatTime(audioEl.currentTime);
+            updateSliderFill(seekSlider);
+        });
+
+        audioEl.addEventListener('ended', () => {
+            setPlayingUI(false);
+            statusText.textContent = `${CONFIG.songArtist} · 播放完畢`;
+        });
+        audioEl.addEventListener('error', () => {
+            setPlayingUI(false);
+            const errCode = audioEl.error ? audioEl.error.code : '?';
+            statusText.textContent = `無法播放 (錯誤碼 ${errCode})`;
+            statusText.classList.add('text-amber-300');
+            showToast('音樂載入失敗，請確認 music.mp3 路徑與格式');
+        });
+
+        // ---- 進度條拖動（修正核心） ----
+        function onSeekStart(e) {
+            isDraggingSeek = true;
+            wasPlayingBeforeSeek = !audioEl.paused;
+            // 拖動時先暫停，避免邊拖邊播造成卡頓（可保留原狀態，放開後恢復）
+            if (wasPlayingBeforeSeek) {
+                audioEl.pause();
+            }
+        }
+
+        function onSeekInput() {
+            if (!isDraggingSeek) return;
+            const t = parseFloat(seekSlider.value) || 0;
+            currentTimeEl.textContent = formatTime(t);
+            updateSliderFill(seekSlider);
+        }
+
+        function onSeekEnd() {
+            if (!isDraggingSeek) return;
+            const target = parseFloat(seekSlider.value) || 0;
+            isDraggingSeek = false;
+            // 套用 seek
+            try {
+                audioEl.currentTime = target;
+            } catch (e) { /* 忽略 */ }
+
+            // 同步顯示
+            currentTimeEl.textContent = formatTime(audioEl.currentTime);
+            updateSliderFill(seekSlider);
+
+            // 若原本在播放，恢復播放
+            if (wasPlayingBeforeSeek && audioEl.paused) {
+                audioEl.play().catch(() => {});
+            }
+            wasPlayingBeforeSeek = false;
+        }
+
+        // 使用 pointer 事件（涵蓋滑鼠與觸控）
+        seekSlider.addEventListener('pointerdown', (e) => {
+            onSeekStart(e);
+            // 讓瀏覽器原生拖動行為照常，但我們自行管理數值
+        });
+        seekSlider.addEventListener('input', onSeekInput);
+        seekSlider.addEventListener('change', onSeekEnd);
+        // 保險：pointerup 在 window 上也處理（拖出元素後放開）
+        window.addEventListener('pointerup', () => {
+            if (isDraggingSeek) onSeekEnd();
+        });
+        // 舊式觸控備援
+        seekSlider.addEventListener('touchstart', onSeekStart, { passive: true });
+        seekSlider.addEventListener('touchmove', onSeekInput, { passive: true });
+        seekSlider.addEventListener('touchend', onSeekEnd);
+
+        // 鍵盤操作（左右鍵）也能用
+        seekSlider.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                isDraggingSeek = true;
+                setTimeout(() => onSeekEnd(), 0);
+            }
+        });
+
+        // ---- 音量（沿用簡單寫法） ----
+        volumeSlider.addEventListener('input', () => {
+            audioEl.volume = parseFloat(volumeSlider.value);
+            audioEl.muted = (audioEl.volume === 0);
+            updateVolumeIcon();
+            updateSliderFill(volumeSlider);
+        });
+
+        function updateSliderFill(slider) {
+            const min = parseFloat(slider.min) || 0;
+            const max = parseFloat(slider.max) || 100;
+            const val = parseFloat(slider.value) || 0;
+            const percent = max > min ? ((val - min) / (max - min)) * 100 : 0;
+            slider.style.background = `linear-gradient(90deg, #5BCEFA 0%, #F5A9B8 ${percent}%, rgba(255,255,255,0.12) ${percent}%)`;
+        }
+        updateSliderFill(volumeSlider);
+        updateSliderFill(seekSlider);
+
+        function toggleMute() {
+            audioEl.muted = !audioEl.muted;
+            updateVolumeIcon();
+        }
+        function updateVolumeIcon() {
+            const volIcon = document.getElementById('volume-icon');
+            if (!volIcon) return;
+            if (audioEl.muted || audioEl.volume === 0) volIcon.setAttribute('data-lucide', 'volume-x');
+            else if (audioEl.volume < 0.5) volIcon.setAttribute('data-lucide', 'volume-1');
+            else volIcon.setAttribute('data-lucide', 'volume-2');
+            lucide.createIcons();
+        }
+
+        function tryInitAnalyser() {
+            if (analyserReady || useFallbackVisualizer) return;
+            try {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (!Ctx) { useFallbackVisualizer = true; return; }
+                if (!audioCtx) audioCtx = new Ctx();
+                const source = audioCtx.createMediaElementSource(audioEl);
+                analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 64;
+                source.connect(analyser);
+                analyser.connect(audioCtx.destination);
+                dataArray = new Uint8Array(analyser.frequencyBinCount);
+                analyserReady = true;
+            } catch (err) {
+                console.warn('Web Audio 無法初始化，改用備用動畫，不影響聲音播放', err);
+                useFallbackVisualizer = true;
+            }
+        }
+
+        function renderVisualizerFrame() {
+            if (audioEl.paused) { animationFrameId = null; return; }
+            if (analyserReady && analyser && dataArray && !useFallbackVisualizer) {
+                analyser.getByteFrequencyData(dataArray);
+                const sum = dataArray.reduce((a, v) => a + v, 0);
+                if (sum === 0 && audioEl.currentTime > 0.3) {
+                    visualizer.classList.add('fallback-anim');
+                } else {
+                    visualizer.classList.remove('fallback-anim');
+                    eqBars.forEach((bar, idx) => {
+                        const v = dataArray[Math.min(idx + 1, dataArray.length - 1)] || 0;
+                        bar.style.height = `${Math.max(20, Math.min(100, (v / 255) * 100))}%`;
+                    });
+                }
+            } else {
+                visualizer.classList.add('fallback-anim');
+            }
+            animationFrameId = requestAnimationFrame(renderVisualizerFrame);
+        }
+
+        function setPlayingUI(playing) {
+            const playIcon = document.getElementById('play-icon');
+            if (playing) {
+                visualizer.classList.add('playing');
+                playIcon.setAttribute('data-lucide', 'pause');
+                statusText.textContent = `${CONFIG.songArtist} · 正在播放`;
+                statusText.classList.remove('text-amber-300');
+                statusText.classList.add('text-sky-300');
+            } else {
+                visualizer.classList.remove('playing', 'fallback-anim');
+                playIcon.setAttribute('data-lucide', 'play');
+                statusText.textContent = `${CONFIG.songArtist} · 已暫停`;
+                statusText.classList.remove('text-sky-300');
+                if (animationFrameId) { cancelAnimationFrame(animationFrameId); animationFrameId = null; }
+                eqBars.forEach(bar => bar.style.height = '');
+            }
+            lucide.createIcons();
+        }
+
+        async function toggleMusic() {
+            if (audioEl.paused) {
+                tryInitAnalyser();
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    try { await audioCtx.resume(); } catch(e) {}
+                }
+                try {
+                    if (!audioEl.readyState) audioEl.load();
+                    await audioEl.play();
+                    setPlayingUI(true);
+                    renderVisualizerFrame();
+                } catch (err) {
+                    console.error('播放失敗:', err);
+                    let msg = '無法播放，請確認 music.mp3';
+                    if (err.name === 'NotAllowedError') msg = '瀏覽器阻擋自動播放，請再點一次';
+                    if (err.name === 'NotSupportedError') msg = '格式不支援，請確認是標準 MP3';
+                    if (err.name === 'NotFoundError') msg = '找不到 music.mp3，請確認路徑';
+                    statusText.textContent = msg;
+                    statusText.classList.add('text-amber-300');
+                    showToast(msg);
+                }
+            } else {
+                audioEl.pause();
+                setPlayingUI(false);
+            }
+        }
+
+        function copyToClipboard(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(successMsg); }
+            catch (err) { showToast('複製失敗，請手動選取文字'); }
+            document.body.removeChild(ta);
+        }
+        function copyProfileCard() {
+            copyToClipboard(` 予晞 YuShie 的個人名片 
+・性別：女（跨性別女性）
+・年齡 / 生日：16歲 / 04.11（牡羊座）
+・身高 / 體重：171 cm / 59 kg（A型）
+・地區 / 職業：新竹 · 學生
+・個性 / 狀態：非常 I · 單
+・興趣：轉魔術方塊、玩電腦、騎車、跑步
+・喜歡的歌：Star Sky`, '已成功複製「予晞的個人名片」！');
+        }
+        function copyGreeting() {
+            copyToClipboard('嗨予晞！看了你的自我介紹，我也覺得《Star Sky》超好聽，很高興認識你 ✨', '已複製友善打招呼語，快去傳送吧！');
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const c = document.getElementById('toast-container');
+            document.getElementById('toast-message').textContent = msg;
+            c.classList.remove('opacity-0', 'translate-y-4');
+            c.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                c.classList.remove('opacity-100', 'translate-y-0');
+                c.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStaticBindings();
+            lucide.createIcons();
+            updateVolumeIcon();
+            updateSliderFill(volumeSlider);
+            updateSliderFill(seekSlider);
+        });
+    </script>
+</body>
+</html>
